@@ -1,0 +1,41 @@
+Linux Environment Verification Report
+
+1. Username and groups associated with my account:
+Command: id
+Output: uid=501(ruthvikgowda) gid=20(staff) groups=20(staff),12(everyone),61(localaccounts),79(_appserverusr),80(admin),81(_appserveradm),33(_appstore),98(_lpadmin),100(_lpoperator),204(_developer),250(_analyticsusers),395(com.apple.access_ftp),398(com.apple.access_screensharing),399(com.apple.access_ssh),400(com.apple.access_remote_ae),701(com.apple.sharepoint.group.1)
+Explanation: I used the `id` command to display my user and group identities. I observed that my username is 'ruthvikgowda' and I am part of the 'staff' and 'admin' groups among others.
+
+2. Current shell being used:
+Command: echo $SHELL
+Output: /bin/zsh
+Explanation: I printed the SHELL environment variable to find the active shell. The output confirms that I am currently using the Z shell (zsh).
+
+3. Current working directory:
+Command: pwd
+Output: /Users/ruthvikgowda
+Explanation: I executed the `pwd` command to verify my current location in the file system. It outputs the absolute path to my home directory.
+
+4. List of files and directories in your workspace:
+Command: ls -la
+Output: 
+total 10698656
+drwxr-x---+  67 ruthvikgowda  staff       2144  3 Jul 22:59 .
+drwxr-xr-x    5 root          admin        160 17 Mar 03:06 ..
+-r--------    1 ruthvikgowda  staff          7 10 Aug  2025 .CFUserTextEncoding
+drwxr-xr-x@   3 ruthvikgowda  staff         96  7 Oct  2025 .config
+drwx------@   3 ruthvikgowda  staff         96  5 Mar 18:37 .copilot
+(Output truncated for brevity)
+Explanation: I used the `ls -la` command to list all contents, including hidden files, with detailed permissions and ownership. I observed that the directory contains my home folder contents, with myself (ruthvikgowda) as the primary owner.
+
+5. Network connectivity verification result:
+Command: ping -c 3 google.com
+Output:
+PING google.com (142.251.222.174): 56 data bytes
+64 bytes from 142.251.222.174: icmp_seq=0 ttl=114 time=71.936 ms
+64 bytes from 142.251.222.174: icmp_seq=1 ttl=114 time=96.528 ms
+64 bytes from 142.251.222.174: icmp_seq=2 ttl=114 time=46.607 ms
+
+--- google.com ping statistics ---
+3 packets transmitted, 3 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 46.607/71.690/96.528/20.381 ms
+Explanation: I ran `ping -c 3 google.com` to send 3 ICMP echo requests to verify internet connectivity. The replies confirm that the network connection is active and stable with 0% packet loss.

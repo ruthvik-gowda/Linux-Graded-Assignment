@@ -1,0 +1,28 @@
+File Access and I/O Investigation Report
+
+1. Open files identified:
+Command: lsof | head -n 10
+Explanation: I used the `lsof` (list open files) command to identify which files are currently open on the system. The output displays the processes (e.g., loginwindow), their PIDs, and the specific files or libraries they have open in memory.
+
+2. File descriptor observations:
+Command: ls -l /dev/fd
+Output:
+total 0
+crw--w----  1 ruthvikgowda  tty  0x10000000 3 Jul 23:05 0
+crw--w----  1 ruthvikgowda  tty  0x10000000 3 Jul 23:05 1
+crw--w----  1 ruthvikgowda  tty  0x10000000 3 Jul 23:05 2
+dr--r--r-- 70 ruthvikgowda  staff      2240 3 Jul 23:05 3
+dr--r--r--  1 root          wheel         0 29 Jun 16:32 4
+Explanation: Examining `/dev/fd` lists the active file descriptors for the current process. Typical file descriptors like 0 (standard input), 1 (standard output), and 2 (standard error) are visible, representing the default streams used by commands.
+
+3. Output redirection and error redirection results:
+Command: ls non_existent_file > output.txt 2> error.txt
+Explanation: I executed a command to list a file that does not exist, redirecting standard output (stdout, FD 1) to `output.txt` using `>` and standard error (stderr, FD 2) to `error.txt` using `2>`.
+Results: `output.txt` is empty because there was no successful output. `error.txt` contains the error message: "ls: non_existent_file: No such file or directory".
+
+4. Resource limits observed:
+Command: ulimit -a
+Explanation: Running `ulimit -a` displays all current resource limits for the shell. I observed that the maximum number of file descriptors (-n) allowed is 256, while other limits like file size (-f) and cpu time (-t) are unlimited.
+
+5. Explanation of how Linux manages file I/O:
+Linux treats everything, including hardware devices and directories, as files. When a process wants to perform I/O, the kernel provides a file descriptor (a non-negative integer) to uniquely identify an open file for that process. This abstraction allows programs to read from and write to different resources uniformly using standard system calls, while the kernel handles the underlying complexities of buffering and device drivers.

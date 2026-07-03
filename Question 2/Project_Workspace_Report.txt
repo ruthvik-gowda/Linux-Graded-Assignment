@@ -1,0 +1,25 @@
+Secure Project Workspace Setup Report
+
+1. Umask value used:
+Command: umask
+Output: 022
+Explanation: I checked the current `umask` value which determines the default permissions for newly created files and directories. The value 022 means that by default, group and others will not have write access.
+
+2. Directory structure created:
+Command: mkdir project_workspace; touch project_workspace/doc.txt
+Explanation: I created a secure directory `project_workspace` and a sample documentation file `doc.txt` within it using `mkdir` and `touch`.
+
+3. File permissions before modification:
+Command: ls -ld project_workspace
+Output: drwxr-xr-x  3 ruthvikgowda  staff  96  3 Jul 23:03 project_workspace
+Explanation: The default permissions for the directory were rwxr-xr-x (755), meaning the owner can read/write/execute, while group and others can only read/execute.
+
+4. File permissions after modification and Ownership details:
+Command: chmod 700 project_workspace; chmod 600 project_workspace/doc.txt; ls -ld project_workspace; ls -l project_workspace/doc.txt
+Output: 
+drwx------  3 ruthvikgowda  staff  96  3 Jul 23:03 project_workspace
+-rw-------  1 ruthvikgowda  staff   0  3 Jul 23:03 project_workspace/doc.txt
+Explanation: I modified the directory permissions to 700 and the file permissions to 600 using `chmod`. Now, only the owner (ruthvikgowda, group staff) has read, write, and execute access to the directory, and only the owner has read and write access to the file. All other users have no access.
+
+5. Explanation of how permissions protect project data:
+The modified permissions (700 for directories and 600 for files) ensure strict access control. Only the owner can view or modify the contents. Any other user on the system is completely denied access, thereby securing sensitive project data from unauthorized reading, modification, or execution.

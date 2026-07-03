@@ -1,0 +1,28 @@
+File System and Link Analysis Report
+
+1. Inode numbers of all files:
+Command: echo "Original content" > original.txt; ln original.txt hardlink.txt; ln -s original.txt symlink.txt; ls -li original.txt hardlink.txt symlink.txt
+Output:
+21248235 -rw-r--r--  2 ruthvikgowda  staff  17  3 Jul 23:05 hardlink.txt
+21248235 -rw-r--r--  2 ruthvikgowda  staff  17  3 Jul 23:05 original.txt
+21248238 lrwxr-xr-x  1 ruthvikgowda  staff  12  3 Jul 23:05 symlink.txt -> original.txt
+Explanation: I created a file and both types of links. The `ls -li` output shows that the original file and the hard link share the exact same inode number (21248235), whereas the symbolic link has a different inode number (21248238). 
+
+2. Comparison between hard link and symbolic link:
+A hard link points directly to the underlying inode and data blocks on the disk, making it essentially another name for the exact same file. A symbolic link (symlink), however, is a separate file containing the path to the target file.
+
+3. Effect of deleting the original file:
+Command: rm original.txt; ls -li hardlink.txt symlink.txt; cat hardlink.txt; cat symlink.txt
+Output:
+21248235 -rw-r--r--  1 ruthvikgowda  staff  17  3 Jul 23:05 hardlink.txt
+21248238 lrwxr-xr-x  1 ruthvikgowda  staff  12  3 Jul 23:05 symlink.txt -> original.txt
+(Output of cat hardlink.txt): Original content
+(Output of cat symlink.txt): cat: symlink.txt: No such file or directory
+Explanation: After deleting `original.txt`, I observed that the hard link's link count decreased from 2 to 1, but its data remains perfectly intact and accessible. The symbolic link became "broken" or "dangling" because the path it points to no longer exists.
+
+4. Metadata collected using Linux utilities:
+Command: ls -li
+Explanation: The `ls -li` output provides metadata like inode numbers, file types (e.g., 'l' for symlink, '-' for regular file), link counts, permissions, ownership, and sizes.
+
+5. Conclusions drawn from the experiment:
+Hard links protect against accidental deletion of the "original" filename since the data persists as long as at least one hard link exists. Symbolic links are useful for referencing files across different filesystems or directories but are vulnerable to the target file being deleted or moved, leaving a broken link.

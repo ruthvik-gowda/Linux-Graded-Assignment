@@ -1,0 +1,25 @@
+Storage Health Assessment and Documentation Report
+
+1. Available storage devices:
+Command: diskutil list
+Explanation: The output shows the available physical and logical storage devices on this system, such as /dev/disk0 (500.3GB physical drive) and its associated APFS containers (e.g., disk3). In Linux, an equivalent command would be `lsblk` or `fdisk -l`.
+
+2. Mounted file systems:
+Command: df -h
+Explanation: The `df -h` command displays the mounted file systems along with their total sizes, used space, and available space in human-readable formats (e.g., Gigabytes). The main volume (/System/Volumes/Data) has 460Gi total, 197Gi used, and 239Gi available.
+
+3. Disk usage statistics:
+Command: du -sh ~/* | head -n 5
+Explanation: I used `du -sh` to estimate file space usage. This command outputs the size of directories and files in a human-readable format. It is useful for identifying which specific folders are consuming the most storage. The output showed some large media files (like 3.6G and 1.4G movie files) taking up space in the home directory.
+
+4. Inode utilization:
+Command: df -i
+Explanation: The `df -i` command shows inode usage instead of block usage. Inodes store metadata for files. The output indicates that the primary data volume is currently using around 1.4 million inodes and has plenty (2.5 billion) free, meaning we are far from running out of inodes (0% utilization).
+
+5. Storage health observations:
+The primary data volume has around 239 GiB of free space, which represents roughly 54% capacity available. Inode utilization is practically at 0% of its massive limit. The storage system appears healthy with ample space for the new application server deployment.
+
+6. Recommendations for improving storage utilization:
+- Periodically clear out system caches, temporary files, and old logs to prevent gradual storage bloat.
+- Identify and archive or remove large unused files using tools like `du` or `ncdu` (e.g., the large movie files currently in the home directory).
+- Consider implementing log rotation for the upcoming application server to ensure logs don't consume all disk space over time.
